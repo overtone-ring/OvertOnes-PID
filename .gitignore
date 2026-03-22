@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Models (downloaded locally, not committed)
+models/*.bin
+models/*.pt
+models/*.onnx
+models/*.safetensors
+models/attack_vectors.json
+
+# Vector store (generated at runtime)
+*.jsonl
+!security/breaches.jsonl
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local

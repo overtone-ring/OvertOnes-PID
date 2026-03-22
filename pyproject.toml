@@ -1,0 +1,73 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "overtones-pid"
+version = "0.1.0"
+description = "Layered prompt injection detection for LLM apps. Heuristics, ML classifier, and embedding similarity in one pipeline."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Locke", email = "douglas.b.trumbo@gmail.com"},
+]
+keywords = ["prompt-injection", "llm", "security", "detection", "ai-safety", "discord"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+classifier = [
+    "transformers>=4.30",
+    "torch>=2.0",
+]
+embedding = [
+    "sentence-transformers>=2.2",
+]
+all = [
+    "overtones-pid[classifier,embedding]",
+]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+pid-download-models = "scripts.download_models:main"
+
+[project.urls]
+Homepage = "https://github.com/overtone-ring/OvertOnes-PID"
+Repository = "https://github.com/overtone-ring/OvertOnes-PID"
+Issues = "https://github.com/overtone-ring/OvertOnes-PID/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["prompt_injection_detector*", "scripts*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "SIM"]
+ignore = ["E501"]
